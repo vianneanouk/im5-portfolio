@@ -430,6 +430,55 @@ p {
     }
 }
 
+/* ========== Impressum & Datenschutz ========== */
+:is([data-module="impressum"], [data-module="datenschutz"], .module--impressum, .module--datenschutz) {
+    max-width: 88rem;
+    margin: 2rem auto 4rem;
+
+    .rich-text {
+        font-family: var(--font-text);
+        font-size: 20px;
+        line-height: 1.5;
+        color: var(--color-black);
+    }
+
+    p {
+        margin: 0 0 1.25rem;
+    }
+
+    h2 {
+        font-size: 26px;
+        padding-block: 1.5rem 0.5rem;
+    }
+
+    h3 {
+        font-family: var(--font-text);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--color-black);
+        margin: 1.5rem 0 0.5rem;
+    }
+
+    ul {
+        margin: 0 0 1.25rem 1.5rem;
+        padding: 0;
+    }
+
+    li {
+        margin-bottom: 0.5rem;
+    }
+
+    a {
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+
+        &:hover {
+            opacity: 0.7;
+        }
+    }
+}
+
 /* ========== Einbettungen ========== */
 .embed iframe {
     display: block;
@@ -667,6 +716,15 @@ section[data-module="link"][data-embed="youtube-short"] {
         padding-top: 0;
     }
     [data-module] .pdf__preview { height: 70vh; }
+}
+
+:is([data-module="impressum"], [data-module="datenschutz"], .module--impressum, .module--datenschutz) {
+    margin: 1.5rem auto 2.5rem;
+
+    .rich-text,
+    h3 {
+        font-size: 17px;
+    }
 }
 
 /* ========== Geräte ohne Maus ========== */

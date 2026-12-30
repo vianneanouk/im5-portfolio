@@ -47,6 +47,22 @@ Container::make('post_meta', 'Module')
                     ->set_attribute('type', 'email'),
                 Field::make('text', 'success', 'Erfolgsmeldung')
                     ->set_default_value('Danke, deine Nachricht wurde gesendet.'),
+
+            ])
+
+            // -> impressum
+            ->add_fields('impressum', 'Impressum', [
+                Field::make('rich_text', 'impressumstext', 'Impressumstext'),
+                ])
+
+            // -> datenschutz
+            ->add_fields('datenschutz', 'Datenschutz', [
+                Field::make('rich_text', 'datenschutztext', 'Datenschutztext'),
+
+
+
+
+
             ])
 
             // todo: add new modules here
@@ -125,8 +141,17 @@ function render_modules(): void {
                 $module['link'] = esc_url($module['link']);
                 break;
 
+            case 'impressum':
+                $module['impressumstext'] = wpautop($module['impressumstext']);
+                break;
+
+            case 'datenschutz':
+                $module['datenschutztext'] = wpautop($module['datenschutztext']);
+                break;
+
             // todo: add data modifications for modules here as a new case
         }
+
 
         // -> Laden des Templates basierend auf dem Modultyp und weitergeben der Daten
         get_template_part(
