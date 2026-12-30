@@ -34,8 +34,19 @@ Container::make('post_meta', 'Module')
             ->add_fields('about_me', 'Über mich', [
                 Field::make('text', 'title', 'Titel'),
                 Field::make('image', 'image', 'Bild'),
+                Field::make('image', 'image2', 'Bild2'),
                 Field::make('textarea', 'description', 'Beschreibung'),
                 Field::make('image', 'icon', 'Icon'),
+                Field::make('text', 'link', 'E-Mail Link'),
+            ])
+
+            // -> contact_form
+            ->add_fields('contact_form', 'Kontaktformular', [
+                Field::make('text', 'title', 'Titel'),
+                Field::make('text', 'recipient', 'Empfänger-E-Mail')
+                    ->set_attribute('type', 'email'),
+                Field::make('text', 'success', 'Erfolgsmeldung')
+                    ->set_default_value('Danke, deine Nachricht wurde gesendet.'),
             ])
 
             // todo: add new modules here
@@ -47,7 +58,6 @@ Container::make('post_meta', 'Module')
 function render_modules(): void {
     $field_name = get_post_type() === 'project' ? 'project_modules' : 'modules';
     $modules = carbon_get_the_post_meta($field_name);
-    js_log(content: $modules);
 
     if (empty($modules)) {
         return;
@@ -70,7 +80,14 @@ function render_modules(): void {
 
             case 'about_me':
                 $module['image'] = get_media_by_id($module['image'], 'full');
+                $module['image2'] = get_media_by_id($module['image2'], 'full');
                 $module['icon']  = get_media_by_id($module['icon'], 'full');
+                $module['description'] = wpautop(esc_html($module['description']));
+                break;
+
+            case 'contact_form':
+                // Empfängeradresse nicht ans Template weitergeben
+                unset($module['recipient']);
                 break;
 
             // --- Projekt-Module ---

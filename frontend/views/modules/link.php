@@ -1,6 +1,7 @@
 <?php
-$data = $args['data'];
-$url  = $data['link'] ?? '';
+$data     = $args['data'];
+$url      = $data['link'] ?? '';
+$linktext = trim($data['linktext'] ?? '');
 
 $type = 'link';
 $id   = '';
@@ -55,7 +56,7 @@ if (!empty($url)) {
 
         <?php else : ?>
             <a href="<?= esc_url($url) ?>" target="_blank" rel="noopener" class="project-link">
-                <?= esc_html(wp_parse_url($url, PHP_URL_HOST) ?: $url) ?>
+                <?= esc_html($linktext ?: (wp_parse_url($url, PHP_URL_HOST) ?: $url)) ?>
             </a>
         <?php endif; ?>
 

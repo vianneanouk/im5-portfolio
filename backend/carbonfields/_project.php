@@ -8,7 +8,18 @@ Container::make('post_meta', 'Projekt')
     ->add_fields([
         Field::make('image', 'image', 'Beitragsbild')-> set_required(),
         Field::make('textarea', 'description', 'Beschreibung')-> set_required(),
-        Field::make('text', 'category', 'Kategorie')-> set_required(),
+        Field::make('multiselect', 'category', 'Kategorie')-> set_required()->set_options([
+            'fotografie' => 'Fotografie',
+            'video' => 'Video',
+            'audio' => 'Audio',
+            'website' => 'Website',
+            'text' => 'Text',
+            'gestaltung' => 'Gestaltung',
+            'konzeption' => 'Konzeption',
+            'social_media' => 'Social Media',
+            'multimedia' => 'Multimedia',
+
+        ]),
 
         Field::make('complex', 'project_modules', 'Module')
             // PDF
@@ -27,7 +38,8 @@ Container::make('post_meta', 'Projekt')
             ])
             // Link
             ->add_fields( 'link', 'Link', [
-                Field::make( 'text', 'link', 'Link')
+                Field::make( 'text', 'link', 'Link'),
+                Field::make( 'text', 'linktext', 'Link Text'),
             ])
 
 ]);
