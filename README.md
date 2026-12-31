@@ -1,3 +1,16 @@
+**Projektbeschreibung**
+Meine Portofolio-Website habe ich mithilfe des IM5 Wordpress Starter-Themes und den YouTube-Tutorials von Lea umgesetzt.
+Die Idee meines Portfolio war eine schlanke Website, die meine Projekte zeigt und mich kurz vorstellt. Dabei habe ich bewusst auf Lebenslauf, Tools, viel Text bei den Projekten verzichtet.
+Ich möchte das Portfolio vor allem bei Bewerbungen verlinken.
+
+Das CMS-Konzept für mein Wordpress-Theme habe ich im Voraus ausgefüllt. Das hat mir bei der Umsetzung geholfen.
+Ebenfalls arbeitete ich mit Claude, zum Beispiel bei Fehlermeldungen oder wenn ich etwas einbauen wollte, das Lea nicht erklärt hat.
+
+In meinem Wordpress-Theme sind sowohl gleichförmige Aufbauten sowie Modulbaukasten vorhanden. Die Modulbaukasten ermöglichen mir, unterschiedliche Inhalte in meinen Projekten zu zeigen.
+
+
+
+
 # IM5 Wordpress `Starter-Theme`
 > Dieses Theme ist die Boilerplate für die Umsetzung eines eigenen Wordpress-Themes im IM5-Unterricht im HS26. Im Unterricht wird dieses Theme als Basis verwendet, um das eigene Theme zu entwickeln.
 
